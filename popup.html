@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>海尔考勤日历</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">&#9201;</span>
+      <div class="brand-text">
+        <h1>海尔考勤日历</h1>
+        <div class="subline" id="syncStatus">加载中&hellip;</div>
+      </div>
+    </div>
+    <button id="btnRefresh" class="icon-btn" title="刷新当前月份">&#10227;</button>
+  </header>
+
+  <section class="toolbar">
+    <div class="month-row">
+      <button id="btnPrev" class="nav-btn" title="上一月">&#8249;</button>
+      <h2 id="monthLabel">----年--月</h2>
+      <button id="btnNext" class="nav-btn" title="下一月">&#8250;</button>
+      <button id="btnToday" class="today-btn">今天</button>
+    </div>
+    <div id="chipsRow" class="chips-row"></div>
+  </section>
+
+  <section class="legend">
+    <span><i class="dot d-normal"></i>正常</span>
+    <span><i class="dot d-exception"></i>迟到/早退</span>
+    <span><i class="dot d-missing"></i>缺卡</span>
+    <span><i class="dot d-pending"></i>待打卡</span>
+    <span><i class="dot d-leave"></i>请假</span>
+    <span><i class="dot d-rest"></i>休息</span>
+  </section>
+
+  <section class="calendar">
+    <div class="weekrow">
+      <span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span>
+    </div>
+    <div id="grid" class="grid"></div>
+  </section>
+
+  <section id="detail" class="detail hidden">
+    <h3 id="detailTitle"></h3>
+    <div id="detailBody"></div>
+  </section>
+
+  <footer class="footbar">
+    <span id="footInfo"></span>
+    <a id="btnOpenSite" href="https://mytimenew.haier.net/single/pub/index.html?lang=zh-CN" target="_blank">打开考勤网站</a>
+  </footer>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="common.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

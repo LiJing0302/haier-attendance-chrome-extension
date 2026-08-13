@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "海尔考勤日历",
+  "version": "1.1.0",
+  "description": "自动抓取海尔 mytime 考勤打卡数据，以日历形式展示每日上下班打卡时间、请假信息，并提醒缺卡",
+  "permissions": ["cookies", "storage", "notifications", "alarms"],
+  "host_permissions": ["https://mytimenew.haier.net/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "海尔考勤日历"
+  },
+  "icons": {
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://mytimenew.haier.net/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
